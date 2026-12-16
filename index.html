@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1E292B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Italiano B2">
+    <title>Grammatica B2 - L'Italia tra gli anni Cinquanta e oggi</title>
+    <link rel="manifest" id="pwa-manifest">
+    <link rel="apple-touch-icon" id="apple-touch-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        cream: '#FAF8F5',
+                        ink: { 800: '#1E292B', 900: '#131A1C' },
+                        terracotta: { 500: '#D4663E', 600: '#C85A32', 700: '#A84724' },
+                        olive: { 50: '#F2F7F4', 100: '#DFECE4', 600: '#3D6B52', 700: '#2E533F' }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAF8F5;
+            color: #1E292B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .active-clause {
+            background-color: #FDF0E9;
+            border-left: 3px solid #C85A32;
+            padding-left: 0.65rem;
+            border-radius: 0.375rem;
+            color: #131A1C;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        @keyframes eq-bounce {
+            0%, 100% { height: 5px; }
+            50% { height: 18px; }
+        }
+        .eq-bar { animation: eq-bounce 0.85s infinite ease-in-out; }
+        .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+    </style>
+</head>
+<body class="bg-cream text-ink-800 min-h-screen flex flex-col pb-24">
+
+    <!-- Seamless Keep-Alive Audio Element for Lock-Screen Background Playback & Media Session API -->
+    <audio id="bg-keepalive-audio" loop preload="auto" playsinline></audio>
+    <!-- Optional User Local MP3 Audio Element -->
+    <audio id="custom-mp3-audio" preload="auto" playsinline class="hidden"></audio>
+
+    <!-- Sticky Header -->
+    <header class="bg-ink-800 text-cream sticky top-0 z-40 shadow-md">
+        <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-9 h-9 rounded-xl bg-terracotta-600 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
+                    IT<span class="text-[10px] ml-0.5">B2</span>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold leading-tight tracking-tight">Grammatica B2</h1>
+                    <p class="text-[11px] text-stone-300">L'Italia tra gli anni '50 e oggi</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button id="install-pwa-btn" onclick="triggerInstallPWA()" class="hidden px-3 py-1.5 bg-terracotta-600 hover:bg-terracotta-500 text-white text-xs font-extrabold rounded-xl shadow-sm transition">
+                    📲 Installa App
+                </button>
+                <button onclick="openInstallHelp()" class="px-2.5 py-1.5 bg-ink-900 hover:bg-stone-800 text-stone-200 text-xs font-semibold rounded-xl border border-stone-600">
+                    ℹ️ PWA
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full px-3 sm:px-4 py-4 flex-grow space-y-4">
+
+        <!-- ==================================================================
+             TAB 1: PODCAST GRAMMATICALE (5 EPISODI + HIGH-FIDELITY TTS ENGINE)
+             ================================================================== -->
+        <section id="view-podcast" class="space-y-4">
+            <!-- Editorial Hero Banner -->
+            <div class="bg-gradient-to-br from-ink-800 to-ink-900 text-cream p-4 sm:p-5 rounded-2xl shadow-sm border border-stone-700">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-500">Podcast Grammaticale • 5 Episodi</span>
+                    <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-olive-700/60 text-olive-100 border border-olive-600/50">
+                        🔒 Lock-Screen Audio
+                    </span>
+                </div>
+                <h2 class="text-base sm:text-lg font-bold">Lezioni Audio con Esempi Pratici</h2>
+                <p class="text-xs text-stone-300 mt-1 leading-relaxed">
+                    Motore vocale ad alta fedeltà con pausa sintattica tra le proposizioni e controllo dalla schermata di blocco tramite <strong>Media Session API</strong>.
+                </p>
+            </div>
+
+            <!-- Player Card -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+                <div class="flex items-start justify-between gap-2 border-b border-stone-100 pb-3">
+                    <div>
+                        <span id="player-ep-label" class="text-[11px] font-bold text-terracotta-600 uppercase tracking-wide">Episodio 1 di 5</span>
+                        <h3 id="player-ep-title" class="text-sm sm:text-base font-extrabold text-ink-900 mt-0.5">Pronomi Diretti e Accordo del Participio Passato</h3>
+                    </div>
+                    <div id="equalizer" class="hidden items-end space-x-1 h-5 px-2.5 py-1 bg-orange-50 rounded-lg border border-orange-200 shrink-0">
+                        <span class="w-1 bg-terracotta-600 rounded-full eq-bar"></span>
+                        <span class="w-1 bg-terracotta-600 rounded-full eq-bar"></span>
+                        <span class="w-1 bg-terracotta-600 rounded-full eq-bar"></span>
+                    </div>
+                </div>
+
+                <!-- High-Fidelity Voice Selector & Prosody Tuning -->
+                <div class="bg-cream p-3.5 rounded-xl border border-stone-200 space-y-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between">
+                            <label for="voice-selector" class="text-xs font-bold text-ink-800">🎙️ Voce Naturale Italiana:</label>
+                            <span id="voice-quality-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-olive-100 text-olive-700">★ Alta Qualità</span>
+                        </div>
+                        <select id="voice-selector" onchange="changeVoice()" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-semibold text-ink-900 focus:outline-none focus:ring-2 focus:ring-terracotta-600">
+                            <option value="">Ricerca voci naturali sul dispositivo...</option>
+                        </select>
+                    </div>
+
+                    <!-- Speed & Pitch Calibration -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2.5 border-t border-stone-200 text-xs">
+                        <div class="flex items-center justify-between sm:justify-start space-x-1">
+                            <span class="text-stone-500 font-semibold mr-1">Ritmo:</span>
+                            <button onclick="setPlaybackRate(0.8)" id="rate-0.8" class="px-2 py-1 rounded-lg font-bold text-stone-600 hover:bg-white">0.8x</button>
+                            <button onclick="setPlaybackRate(0.95)" id="rate-0.95" class="px-2 py-1 rounded-lg font-bold bg-ink-800 text-white shadow-xs">0.95x</button>
+                            <button onclick="setPlaybackRate(1.0)" id="rate-1.0" class="px-2 py-1 rounded-lg font-bold text-stone-600 hover:bg-white">1.0x</button>
+                            <button onclick="setPlaybackRate(1.15)" id="rate-1.15" class="px-2 py-1 rounded-lg font-bold text-stone-600 hover:bg-white">1.15x</button>
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end space-x-1.5">
+                            <span class="text-stone-500 font-semibold">Tono:</span>
+                            <button onclick="setVoicePitch(0.92)" id="pitch-0.92" class="px-2 py-1 rounded-lg font-bold text-stone-600 hover:bg-white">Caldo</button>
+                            <button onclick="setVoicePitch(1.0)" id="pitch-1.0" class="px-2 py-1 rounded-lg font-bold bg-ink-800 text-white shadow-xs">Naturale</button>
+                            <button onclick="setVoicePitch(1.06)" id="pitch-1.06" class="px-2 py-1 rounded-lg font-bold text-stone-600 hover:bg-white">Chiaro</button>
+                        </div>
+                    </div>
+
+                    <!-- Optional Local Audio File Override -->
+                    <div class="flex items-center justify-between pt-2 border-t border-stone-200">
+                        <span class="text-[11px] text-stone-500">Hai un tuo file MP3?</span>
+                        <label class="cursor-pointer px-2.5 py-1 bg-white hover:bg-stone-100 text-ink-800 font-bold rounded-lg border border-stone-300 text-[11px]">
+                            📂 Carica MP3
+                            <input type="file" accept="audio/*" onchange="handleLocalMp3Upload(event)" class="hidden">
+                        </label>
+                    </div>
+                    <div id="custom-mp3-banner" class="hidden flex items-center justify-between bg-olive-50 border border-olive-600/30 px-3 py-1.5 rounded-lg text-[11px] text-olive-700">
+                        <span id="custom-mp3-name" class="font-semibold truncate">MP3 attivo</span>
+                        <button onclick="clearLocalMp3()" class="text-terracotta-600 font-bold ml-2">Rimuovi ✕</button>
+                    </div>
+                </div>
+
+                <!-- Transport Controls -->
+                <div class="flex items-center justify-center space-x-5 py-1">
+                    <button onclick="prevEpisode()" aria-label="Episodio precedente" class="w-11 h-11 rounded-full bg-stone-100 hover:bg-stone-200 text-ink-800 font-bold text-base flex items-center justify-center active:scale-95 transition">
+                        ⏮
+                    </button>
+                    <button id="main-play-btn" onclick="toggleAudioPlayback()" aria-label="Riproduci o Pausa" class="w-16 h-16 rounded-full bg-terracotta-600 hover:bg-terracotta-700 text-white font-bold text-2xl flex items-center justify-center shadow-lg active:scale-95 transition">
+                        ▶
+                    </button>
+                    <button onclick="nextEpisode()" aria-label="Episodio successivo" class="w-11 h-11 rounded-full bg-stone-100 hover:bg-stone-200 text-ink-800 font-bold text-base flex items-center justify-center active:scale-95 transition">
+                        ⏭
+                    </button>
+                    <button onclick="stopAllAudio()" aria-label="Stop" class="w-11 h-11 rounded-full bg-stone-100 hover:bg-rose-100 text-rose-700 font-bold text-sm flex items-center justify-center border border-stone-200 active:scale-95 transition">
+                        ⏹
+                    </button>
+                </div>
+
+                <!-- Episode Pills -->
+                <div class="flex space-x-1.5 overflow-x-auto no-scrollbar pb-1" id="episode-pills"></div>
+
+                <!-- Real-Time Clause-Highlighted Transcript -->
+                <div class="pt-3 border-t border-stone-100">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Trascrizione Interattiva (Tocca una frase)</h4>
+                        <span id="clause-counter" class="text-[11px] font-bold text-terracotta-600">1 / 1</span>
+                    </div>
+                    <div id="transcript-container" class="space-y-2 max-h-72 overflow-y-auto pr-1 text-xs sm:text-sm text-stone-700 leading-relaxed"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 2: QUIZ 1 — TRASFORMAZIONE CON I PRONOMI (20 DOMANDE)
+             ================================================================== -->
+        <section id="view-quiz1" class="hidden space-y-4">
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-bold text-terracotta-700 bg-orange-50 border border-orange-200 px-2.5 py-1 rounded-lg">Modulo 1 • Pronomi</span>
+                    <span id="q1-counter" class="text-xs font-extrabold text-stone-500">1 / 20</span>
+                </div>
+                <div class="w-full bg-stone-100 h-2 rounded-full overflow-hidden mb-2">
+                    <div id="q1-bar" class="bg-terracotta-600 h-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+                <p class="text-xs text-stone-600">Sostituisci le parti evidenziate con i pronomi diretti, indiretti o combinati adeguati. Fai attenzione all'accordo del participio passato.</p>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap gap-1.5">
+                    <span id="q1-tag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-orange-100 text-terracotta-700">Pronome Combinato</span>
+                    <span id="q1-agree-tag" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-olive-100 text-olive-700">Accordo Participio</span>
+                </div>
+
+                <div class="bg-cream p-3.5 rounded-xl border border-stone-200">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">Frase da trasformare</span>
+                    <p id="q1-prompt" class="text-sm sm:text-base font-medium text-ink-900 leading-relaxed"></p>
+                </div>
+
+                <div id="q1-options" class="space-y-2.5"></div>
+
+                <div id="q1-feedback" class="hidden p-3.5 rounded-xl border text-xs sm:text-sm space-y-1"></div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-stone-100">
+                    <button id="q1-prev" onclick="navQ1(-1)" class="px-4 py-2.5 rounded-xl text-xs font-bold text-stone-600 bg-stone-100 hover:bg-stone-200 disabled:opacity-40">
+                        ← Precedente
+                    </button>
+                    <button id="q1-next" onclick="navQ1(1)" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-ink-800 hover:bg-ink-900 shadow-xs">
+                        Successiva →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 3: QUIZ 2 — GRAMMATICA B1-B2 SCELTA MULTIPLA (20 DOMANDE)
+             ================================================================== -->
+        <section id="view-quiz2" class="hidden space-y-4">
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-bold text-ink-800 bg-stone-100 border border-stone-200 px-2.5 py-1 rounded-lg">Modulo 2 • Grammatica B1-B2</span>
+                    <span id="q2-counter" class="text-xs font-extrabold text-stone-500">1 / 20</span>
+                </div>
+                <div class="w-full bg-stone-100 h-2 rounded-full overflow-hidden mb-2">
+                    <div id="q2-bar" class="bg-ink-800 h-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+                <p class="text-xs text-stone-600">Scegli l'unica opzione grammaticalmente corretta per completare ciascuna frase.</p>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+                <div>
+                    <span id="q2-topic" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-orange-50 text-terracotta-700 border border-orange-200">Periodo Ipotetico</span>
+                    <p id="q2-prompt" class="text-sm sm:text-base font-semibold text-ink-900 mt-2.5 leading-relaxed"></p>
+                </div>
+
+                <div id="q2-options" class="space-y-2.5"></div>
+
+                <div id="q2-feedback" class="hidden p-3.5 rounded-xl border text-xs sm:text-sm space-y-1"></div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-stone-100">
+                    <button id="q2-prev" onclick="navQ2(-1)" class="px-4 py-2.5 rounded-xl text-xs font-bold text-stone-600 bg-stone-100 hover:bg-stone-200 disabled:opacity-40">
+                        ← Precedente
+                    </button>
+                    <button id="q2-next" onclick="navQ2(1)" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-ink-800 hover:bg-ink-900 shadow-xs">
+                        Successiva →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 4: QUIZ 3 — TRADUZIONE EN -> IT CON PRONOMI (10 FRASI)
+             ================================================================== -->
+        <section id="view-quiz3" class="hidden space-y-4">
+            <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-bold text-olive-700 bg-olive-50 border border-olive-600/30 px-2.5 py-1 rounded-lg">Modulo 3 • Traduzione EN &rarr; IT</span>
+                    <span id="q3-counter" class="text-xs font-extrabold text-stone-500">1 / 10</span>
+                </div>
+                <div class="w-full bg-stone-100 h-2 rounded-full overflow-hidden mb-2">
+                    <div id="q3-bar" class="bg-olive-600 h-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+                <p class="text-xs text-stone-600">Traduci in italiano utilizzando correttamente i pronomi diretti, indiretti e combinati, poi verifica la soluzione ufficiale.</p>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+                <div class="bg-cream p-4 rounded-xl border border-stone-200">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block mb-1">Frase in Inglese</span>
+                    <p id="q3-english" class="text-sm sm:text-base font-semibold text-ink-900 leading-relaxed"></p>
+                </div>
+
+                <div class="text-xs text-stone-600 flex items-center flex-wrap gap-1.5">
+                    <span class="font-bold text-ink-800">Struttura chiave:</span>
+                    <span id="q3-focus" class="px-2.5 py-0.5 bg-orange-50 text-terracotta-700 border border-orange-200 rounded-lg font-semibold"></span>
+                </div>
+
+                <div>
+                    <label for="q3-user-input" class="block text-xs font-bold text-ink-800 mb-1">La tua traduzione (opzionale):</label>
+                    <textarea id="q3-user-input" rows="2" placeholder="Scrivi qui la tua traduzione in italiano..." class="w-full p-3 rounded-xl border border-stone-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-600"></textarea>
+                </div>
+
+                <button id="q3-reveal-btn" onclick="revealQ3()" class="w-full py-3 bg-terracotta-600 hover:bg-terracotta-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition">
+                    👁️ Verifica Traduzione Ufficiale
+                </button>
+
+                <div id="q3-solution-box" class="hidden p-4 bg-olive-50 border border-olive-600/30 rounded-xl space-y-2.5 text-xs sm:text-sm">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-olive-700 block">Soluzione Ufficiale:</span>
+                        <p id="q3-italian" class="font-bold text-ink-900 mt-0.5 leading-relaxed"></p>
+                    </div>
+                    <p id="q3-note" class="text-xs text-stone-700 pt-2 border-t border-olive-600/20"></p>
+                    <div class="pt-2 flex items-center justify-between">
+                        <span class="text-xs font-bold text-ink-800">Autovalutazione:</span>
+                        <div class="flex space-x-2">
+                            <button onclick="markQ3(false)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-rose-300 text-rose-700 hover:bg-rose-50">Da ripassare ✕</button>
+                            <button onclick="markQ3(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-olive-600 text-white hover:bg-olive-700">Corretta ✓</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-stone-100">
+                    <button id="q3-prev" onclick="navQ3(-1)" class="px-4 py-2.5 rounded-xl text-xs font-bold text-stone-600 bg-stone-100 hover:bg-stone-200 disabled:opacity-40">
+                        ← Precedente
+                    </button>
+                    <button id="q3-next" onclick="navQ3(1)" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-ink-800 hover:bg-ink-900 shadow-xs">
+                        Successiva →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             TAB 5: SCHEDA DI RIPASSO & PROGRESSI
+             ================================================================== -->
+        <section id="view-stats" class="hidden space-y-4">
+            <!-- Saved Progress Card -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-extrabold text-ink-900">📊 I Tuoi Progressi Settimanali</h2>
+                    <button onclick="resetProgress()" class="text-xs font-bold text-terracotta-600 hover:underline">Azzera dati</button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                    <div class="p-3 bg-cream rounded-xl border border-stone-200">
+                        <span class="text-[10px] font-bold uppercase text-stone-400 block">Pronomi</span>
+                        <span id="stat-q1" class="text-lg font-extrabold text-terracotta-600">0/20</span>
+                    </div>
+                    <div class="p-3 bg-cream rounded-xl border border-stone-200">
+                        <span class="text-[10px] font-bold uppercase text-stone-400 block">Quiz B1-B2</span>
+                        <span id="stat-q2" class="text-lg font-extrabold text-ink-800">0/20</span>
+                    </div>
+                    <div class="p-3 bg-cream rounded-xl border border-stone-200">
+                        <span class="text-[10px] font-bold uppercase text-stone-400 block">Traduzione</span>
+                        <span id="stat-q3" class="text-lg font-extrabold text-olive-600">0/10</span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between text-xs font-bold text-ink-800 mb-1">
+                        <span>Punteggio Totale (50 Esercizi)</span>
+                        <span id="stat-total-pct">0%</span>
+                    </div>
+                    <div class="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
+                        <div id="stat-total-bar" class="bg-olive-600 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combined Pronouns Matrix Table -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm space-y-3">
+                <h3 class="text-sm sm:text-base font-extrabold text-ink-900">📋 Tabella dei Pronomi Combinati</h3>
+                <p class="text-xs text-stone-600">Quando un pronome indiretto incontra <strong>lo, la, li, le</strong> oppure <strong>ne</strong>, modifica la propria vocale finale:</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse border border-stone-200 rounded-xl overflow-hidden">
+                        <thead>
+                            <tr class="bg-ink-800 text-cream">
+                                <th class="p-2 border border-stone-600">Indiretto</th>
+                                <th class="p-2 border border-stone-600">+ lo</th>
+                                <th class="p-2 border border-stone-600">+ la</th>
+                                <th class="p-2 border border-stone-600">+ li</th>
+                                <th class="p-2 border border-stone-600">+ le</th>
+                                <th class="p-2 border border-stone-600">+ ne</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-200">
+                            <tr><td class="p-2 font-bold bg-cream">mi &rarr; me</td><td class="p-2">me lo</td><td class="p-2">me la</td><td class="p-2">me li</td><td class="p-2">me le</td><td class="p-2">me ne</td></tr>
+                            <tr><td class="p-2 font-bold bg-cream">ti &rarr; te</td><td class="p-2">te lo</td><td class="p-2">te la</td><td class="p-2">te li</td><td class="p-2">te le</td><td class="p-2">te ne</td></tr>
+                            <tr class="bg-orange-50/70"><td class="p-2 font-bold text-terracotta-700">gli / le &rarr; glie-</td><td class="p-2 font-semibold">glielo</td><td class="p-2 font-semibold">gliela</td><td class="p-2 font-semibold">glieli</td><td class="p-2 font-semibold">gliele</td><td class="p-2 font-semibold">gliene</td></tr>
+                            <tr><td class="p-2 font-bold bg-cream">ci &rarr; ce</td><td class="p-2">ce lo</td><td class="p-2">ce la</td><td class="p-2">ce li</td><td class="p-2">ce le</td><td class="p-2">ce ne</td></tr>
+                            <tr><td class="p-2 font-bold bg-cream">vi &rarr; ve</td><td class="p-2">ve lo</td><td class="p-2">ve la</td><td class="p-2">ve li</td><td class="p-2">ve le</td><td class="p-2">ve ne</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Grammar Rules Summary -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-sm space-y-2.5 text-xs leading-relaxed">
+                <h3 class="text-sm font-extrabold text-ink-900">🔑 Promemoria Grammaticale B1-B2</h3>
+                <div class="p-3 bg-orange-50 border border-orange-200 rounded-xl text-ink-900">
+                    <strong>1. Accordo del Participio:</strong> Nei tempi composti con <em>avere</em>, i pronomi diretti <em>lo, la, li, le</em> (anche nei pronomi combinati) concordano obbligatoriamente con il participio passato (es. <em>Le ho viste</em>, <em>Non gliele ho ancora mandate</em>). Con i pronomi indiretti <strong>non</strong> c'è mai accordo (es. <em>Le ho telefonato</em>).
+                </div>
+                <div class="p-3 bg-cream border border-stone-200 rounded-xl text-ink-800">
+                    <strong>2. Posizione ed Elisione:</strong> Si collocano prima del verbo coniugato (<em>Te lo spiego subito</em>) oppure si uniscono alla fine di infinito, gerundio o imperativo (<em>Devo dirtelo</em>; <em>Dammelo!</em>). Davanti a vocale o <em>h</em>, <em>lo/la</em> prendono spesso l'apostrofo (<em>L'ho comprato</em>; <em>Gliel'ha consegnata</em>).
+                </div>
+                <div class="p-3 bg-cream border border-stone-200 rounded-xl text-ink-800">
+                    <strong>3. Congiuntivo & Periodo Ipotetico:</strong> Periodo ipotetico del 3° tipo: <em>Se + congiuntivo trapassato</em> + <em>condizionale passato</em> (<em>Se ci fossero stati... sarebbe stata</em>). Congiunzioni con congiuntivo: <em>sebbene, benché, affinché, purché</em>.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Thumb-Friendly Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 z-40 shadow-lg">
+        <div class="max-w-2xl mx-auto flex justify-around py-1.5 px-1 text-[10px] sm:text-xs font-bold">
+            <button onclick="switchView('podcast')" id="nav-podcast" class="flex-1 flex flex-col items-center py-1 text-terracotta-600 font-extrabold">
+                <span class="text-base sm:text-lg">🎙️</span>
+                <span>Podcast</span>
+            </button>
+            <button onclick="switchView('quiz1')" id="nav-quiz1" class="flex-1 flex flex-col items-center py-1 text-stone-400">
+                <span class="text-base sm:text-lg">📝</span>
+                <span>Pronomi</span>
+            </button>
+            <button onclick="switchView('quiz2')" id="nav-quiz2" class="flex-1 flex flex-col items-center py-1 text-stone-400">
+                <span class="text-base sm:text-lg">🎯</span>
+                <span>Quiz B2</span>
+            </button>
+            <button onclick="switchView('quiz3')" id="nav-quiz3" class="flex-1 flex flex-col items-center py-1 text-stone-400">
+                <span class="text-base sm:text-lg">🌐</span>
+                <span>Traduzione</span>
+            </button>
+            <button onclick="switchView('stats')" id="nav-stats" class="flex-1 flex flex-col items-center py-1 text-stone-400">
+                <span class="text-base sm:text-lg">📊</span>
+                <span>Ripasso</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PWA & GitHub Pages Installation Guide Modal -->
+    <div id="pwa-modal" class="fixed inset-0 bg-ink-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-stone-200 space-y-3 text-xs sm:text-sm">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2.5">
+                <h3 class="font-extrabold text-ink-900 text-base">📲 Installazione su Telefono (GitHub Pages)</h3>
+                <button onclick="closeInstallHelp()" class="text-stone-400 hover:text-ink-900 font-bold text-lg">✕</button>
+            </div>
+            <div class="space-y-2.5 text-stone-700 leading-relaxed">
+                <p><strong>1. Pubblicazione su GitHub Pages:</strong> Carica questo file <code>index.html</code> nel tuo repository GitHub e attiva <em>Settings &rarr; Pages</em>.</p>
+                <p><strong>2. Android (Chrome):</strong> Apri il link di GitHub Pages su Chrome e tocca <strong>"📲 Installa App"</strong> in alto oppure <code>⋮ &rarr; Installa app / Aggiungi a schermata Home</code>.</p>
+                <p><strong>3. iPhone / iPad (Safari):</strong> Apri il link su Safari, tocca <strong>Condividi</strong> e seleziona <strong>"Aggiungi alla schermata Home"</strong>.</p>
+                <div class="p-3 bg-orange-50 border border-orange-200 rounded-xl text-xs text-ink-900">
+                    <strong>Audio a Schermo Bloccato:</strong> Il player attiva un canale audio silenzioso collegato alla <em>Media Session API</em> per mantenere attiva la sessione audio quando blocchi il telefono e mostrare i comandi Play/Pausa sulla schermata di blocco.
+                </div>
+            </div>
+            <div class="pt-2 text-right">
+                <button onclick="closeInstallHelp()" class="px-4 py-2 bg-ink-800 text-white font-bold rounded-xl text-xs">Ho capito</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. EMBEDDED PWA MANIFEST, SVG ICON & OFFLINE SERVICE WORKER
+           ========================================================================== */
+        (function initPWA() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <rect width="512" height="512" rx="112" fill="#1E292B"/>
+                <rect x="34" y="34" width="444" height="444" rx="88" fill="none" stroke="#C85A32" stroke-width="14"/>
+                <text x="256" y="245" font-family="sans-serif" font-weight="800" font-size="145" fill="#FAF8F5" text-anchor="middle">IT</text>
+                <text x="256" y="365" font-family="sans-serif" font-weight="800" font-size="95" fill="#C85A32" text-anchor="middle">B2</text>
+            </svg>`;
+            const iconDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+            const appleTouch = document.getElementById('apple-touch-icon');
+            if (appleTouch) appleTouch.href = iconDataUri;
+
+            const manifest = {
+                name: "Grammatica B2 - Guida Settimanale",
+                short_name: "Italiano B2",
+                description: "Podcast e Quiz di Grammatica Italiana Livello B1-B2",
+                start_url: "./",
+                scope: "./",
+                display: "standalone",
+                orientation: "portrait",
+                background_color: "#FAF8F5",
+                theme_color: "#1E292B",
+                icons: [
+                    { src: iconDataUri, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconDataUri, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+
+            const manifestDataUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+            document.getElementById('pwa-manifest').setAttribute('href', manifestDataUri);
+
+            if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                const swScript = `
+                    self.addEventListener('install', (e) => self.skipWaiting());
+                    self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+                    self.addEventListener('fetch', (e) => {
+                        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                    });
+                `;
+                try {
+                    const swBlob = new Blob([swScript], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                } catch (e) {}
+            }
+        })();
+
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btn = document.getElementById('install-pwa-btn');
+            if (btn) btn.classList.remove('hidden');
+        });
+
+        function triggerInstallPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => {
+                    deferredPrompt = null;
+                    document.getElementById('install-pwa-btn').classList.add('hidden');
+                });
+            } else {
+                openInstallHelp();
+            }
+        }
+
+        function openInstallHelp() { document.getElementById('pwa-modal').classList.remove('hidden'); }
+        function closeInstallHelp() { document.getElementById('pwa-modal').classList.add('hidden'); }
+
+        /* ==========================================================================
+           2. LOCK-SCREEN BACKGROUND KEEP-ALIVE AUDIO & MEDIA SESSION API
+           ========================================================================== */
+        function generateSilentWavUri() {
+            const sampleRate = 8000;
+            const numSamples = sampleRate * 2;
+            const buffer = new ArrayBuffer(44 + numSamples * 2);
+            const view = new DataView(buffer);
+
+            const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + numSamples * 2, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, numSamples * 2, true);
+
+            for (let i = 0; i < numSamples; i++) view.setInt16(44 + i * 2, 1, true);
+
+            const bytes = new Uint8Array(buffer);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return 'data:audio/wav;base64,' + btoa(bin);
+        }
+
+        const bgAudio = document.getElementById('bg-keepalive-audio');
+        bgAudio.src = generateSilentWavUri();
+
+        function syncMediaSession(title) {
+            if ('mediaSession' in navigator) {
+                const artSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1E292B"/><text x="256" y="280" font-family="sans-serif" font-weight="800" font-size="130" fill="#FAF8F5" text-anchor="middle">IT B2</text></svg>`;
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: title,
+                    artist: 'Grammatica Italiana B2',
+                    album: "L'Italia tra gli anni Cinquanta e oggi",
+                    artwork: [{ src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(artSvg), sizes: '512x512', type: 'image/svg+xml' }]
+                });
+
+                navigator.mediaSession.setActionHandler('play', () => { if (!isPlaying) startPodcast(); });
+                navigator.mediaSession.setActionHandler('pause', () => { if (isPlaying) pausePodcast(); });
+                navigator.mediaSession.setActionHandler('previoustrack', () => prevEpisode());
+                navigator.mediaSession.setActionHandler('nexttrack', () => nextEpisode());
+            }
+        }
+
+        /* ==========================================================================
+           3. PODCAST EPISODES (5 GRAMMAR EPISODES WITH RICH ITALIAN EXAMPLES)
+           ========================================================================== */
+        const podcastEpisodes = [
+            {
+                id: 1,
+                shortTitle: "Ep. 1: Pronomi Diretti",
+                title: "Episodio 1: Pronomi Diretti e Accordo del Participio Passato",
+                script: "Benvenuti al primo episodio del podcast grammaticale di livello B2. I pronomi servono a evitare ripetizioni nella frase, rendendo la lingua più naturale e scorrevole. I pronomi diretti sostituiscono il complemento oggetto e rispondono alla domanda: chi, oppure che cosa? Le loro forme sono: mi, ti, lo, la, ci, vi, li, le. Vediamo subito un esempio concreto dalla guida: Mia nonna conservava sempre le lettere di mio nonno in una scatola di latta. Sostituendo le lettere, otteniamo: Mia nonna le conservava sempre in una scatola di latta. Fai molta attenzione all'accordo nei tempi composti con l'ausiliare avere: i pronomi lo, la, li, le concordano obbligatoriamente con il participio passato! Ad esempio: Ho incontrato le tue cugine in piazza e le ho salutate con affetto. Davanti a vocale o h, lo e la prendono spesso l'apostrofo, come in: L'ho comprato."
+            },
+            {
+                id: 2,
+                shortTitle: "Ep. 2: Pronomi Indiretti",
+                title: "Episodio 2: Pronomi Indiretti e il Caso di 'Telefonare'",
+                script: "Nel secondo episodio analizziamo i pronomi indiretti, che sostituiscono il complemento di termine e rispondono alla domanda: a chi? Le forme atone sono: mi, ti, gli per a lui, le per a lei, ci, vi, e gli per a loro. Ecco la regola più importante per evitare errori al passato prossimo: nei tempi composti, i pronomi indiretti non concordano mai con il participio passato! Osserva questo esempio classico con il verbo telefonare: Hai telefonato alla zia Anna per invitarla a pranzo? Poiché si telefona a qualcuno, usiamo il pronome indiretto femminile le, e il participio resta invariato: Le hai telefonato per invitarla a pranzo? Ricorda di non confondere mai il complemento oggetto con il complemento di termine!"
+            },
+            {
+                id: 3,
+                shortTitle: "Ep. 3: Pronomi Combinati",
+                title: "Episodio 3: Pronomi Combinati (me lo, te lo, glielo, ce lo, ve lo)",
+                script: "Quando un pronome indiretto incontra un pronome diretto di terza persona, cioè lo, la, li, le, oppure il partitivo ne, formiamo un pronome combinato. Prima regola: i pronomi mi, ti, ci, vi cambiano la vocale finale da i a e, diventando: me, te, ce, ve, e si scrivono separati! Ad esempio: Chi porta il caffè a noi? Diventa: Chi ce lo porta? E ancora: Se hai bisogno di musica, posso prestare i miei dischi a te, diventa: Te li posso prestare, oppure unito all'infinito: posso prestarteli. Seconda regola: per la terza persona singolare e plurale, cioè a lui, a lei e a loro, si usa sempre la forma unica glie unita in una sola parola: glielo, gliela, glieli, gliele, gliene. Ricorda che l'accordo del participio passato si fa sempre con l'oggetto diretto, mai con la persona! Ad esempio: Il postino ha consegnato una lettera raccomandata a Luca, diventa: Il postino gliel'ha consegnata ieri pomeriggio."
+            },
+            {
+                id: 4,
+                shortTitle: "Ep. 4: Congiuntivo & Ipotetico",
+                title: "Episodio 4: Periodo Ipotetico, Congiuntivo e Connettivi B2",
+                script: "Passiamo ora alle strutture sintattiche complesse del livello B2. Il periodo ipotetico dell'irrealtà nel passato si costruisce con: Se più congiuntivo trapassato nella condizione, e condizionale passato nella conseguenza. Ad esempio: Se negli anni Cinquanta ci fossero stati i social network, la vita di quartiere sarebbe stata molto diversa. Oppure: Se non ci fosse stato il boom economico, l'Italia sarebbe rimasta un Paese agricolo molto più a lungo. Ricorda inoltre le congiunzioni che richiedono obbligatoriamente il congiuntivo: sebbene per la concessione, affinché per il fine, e purché per la condizione. Ad esempio: Sebbene la tecnologia abbia semplificato molte attività, molte persone lamentano una maggiore solitudine. Infine, presta attenzione ai pronomi relativi con preposizione: Il cortile nel quale giocavamo da bambini, e: Un valore di cui oggi sentiamo la mancanza."
+            },
+            {
+                id: 5,
+                shortTitle: "Ep. 5: Tempi & Passivo",
+                title: "Episodio 5: Tempi Verbali Avanzati, Passivo con 'Venire' e Gerundio Passato",
+                script: "In questo ultimo episodio rivediamo cinque costruzioni fondamentali per esprimerti con precisione al livello B2. Primo: il trapassato prossimo per indicare anteriorità nel passato, come in: Quando arrivammo al bar del paese, la trasmissione televisiva era già iniziata da dieci minuti. Secondo: il futuro anteriore epistemico per esprimere una supposizione sul passato: Non vedo ancora Luigi, probabilmente avrà perso il treno delle otto. Terzo: il futuro nel passato si esprime sempre con il condizionale composto: Mio nonno diceva sempre che un giorno avrebbe comprato una casa con un grande giardino. Quarto: nei tempi semplici, l'ausiliare venire sostituisce essere per indicare un'azione passiva abituale: Negli anni Cinquanta, il pane veniva cotto ancora ogni mattina nei forni a legna. Quinto: le forme implicite al passato, come: Dopo aver letto tutte le lettere, e il gerundio passato: Avendo lavorato tutta la vita in una piccola bottega artigiana, il signor Antonio faticava ad abituarsi."
+            }
+        ];
+
+        /* ==========================================================================
+           4. HIGH-FIDELITY NATURAL VOICE ENGINE (SMART SCORING + CLAUSE CHUNKING)
+           ========================================================================== */
+        const synth = window.speechSynthesis;
+        const VOICE_PREF_KEY = 'italiano_b2_selected_voice_uri';
+        let rankedVoices = [];
+        let activeVoice = null;
+        let currentEpIdx = 0;
+        let currentClauses = [];
+        let currentClauseIdx = 0;
+        let isPlaying = false;
+        let playbackRate = 0.95;
+        let voicePitch = 1.0;
+        let pauseTimer = null;
+        let customMp3Url = null;
+        const customMp3Audio = document.getElementById('custom-mp3-audio');
+
+        // Split chapter script into syntactic clauses while preserving punctuation for natural pause timing
+        function splitIntoClauses(text) {
+            const rawMatches = text.match(/[^.!?;:]+[.!?;:]+|[^.!?;:]+$/g) || [text];
+            return rawMatches.map(s => s.trim()).filter(s => s.length > 0);
+        }
+
+        function scoreVoiceQuality(voice) {
+            const name = voice.name.toLowerCase();
+            let score = 0;
+
+            // Highest priority (+100): Natural, Neural, Google, Online, Enhanced, Premium, named natural voices
+            if (/(google|natural|neural|neurale|online|enhanced|premium|wavenet|elsa|isabella|federica|alice|luca|cosimo|silvia)/i.test(name)) {
+                score += 100;
+            }
+            // Extra boost for Google / Neural cloud voices
+            if (/(google|neural|natural)/i.test(name)) {
+                score += 25;
+            }
+            // Lowest priority (-100): Robotic local fallbacks
+            if (/(espeak|compact|android speech recognition and synthesis)/i.test(name)) {
+                score -= 100;
+            }
+            // Slight preference for it-IT standard locale
+            if (voice.lang.toLowerCase() === 'it-it') {
+                score += 10;
+            }
+            return score;
+        }
+
+        function populateItalianVoices() {
+            if (!synth) return;
+            const all = synth.getVoices();
+            if (!all.length) return;
+
+            let itVoices = all.filter(v => v.lang.toLowerCase().startsWith('it'));
+            if (!itVoices.length) itVoices = all;
+
+            itVoices.sort((a, b) => scoreVoiceQuality(b) - scoreVoiceQuality(a));
+            rankedVoices = itVoices;
+
+            const selector = document.getElementById('voice-selector');
+            selector.innerHTML = '';
+
+            const savedUri = localStorage.getItem(VOICE_PREF_KEY);
+            let chosenIndex = 0;
+
+            itVoices.forEach((v, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                const isTop = idx === 0 && scoreVoiceQuality(v) > 0;
+                opt.textContent = `${v.name} (${v.lang})${isTop ? ' ★ Consigliata' : ''}`;
+                selector.appendChild(opt);
+
+                if (savedUri && v.voiceURI === savedUri) {
+                    chosenIndex = idx;
+                }
+            });
+
+            selector.value = chosenIndex;
+            activeVoice = itVoices[chosenIndex];
+            updateVoiceQualityBadge();
+        }
+
+        function updateVoiceQualityBadge() {
+            const badge = document.getElementById('voice-quality-badge');
+            if (!activeVoice || !badge) return;
+            const sc = scoreVoiceQuality(activeVoice);
+            if (sc >= 100) {
+                badge.textContent = "★ Voce Naturale / Neurale";
+                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-md bg-olive-100 text-olive-700";
+            } else if (sc < 0) {
+                badge.textContent = "Voce Base Dispositivo";
+                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-200 text-stone-600";
+            } else {
+                badge.textContent = "Voce Standard";
+                badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-md bg-orange-100 text-terracotta-700";
+            }
+        }
+
+        if (synth) {
+            populateItalianVoices();
+            if (synth.onvoiceschanged !== undefined) {
+                synth.onvoiceschanged = populateItalianVoices;
+            }
+        }
+
+        function changeVoice() {
+            const idx = parseInt(document.getElementById('voice-selector').value, 10);
+            if (!isNaN(idx) && rankedVoices[idx]) {
+                activeVoice = rankedVoices[idx];
+                localStorage.setItem(VOICE_PREF_KEY, activeVoice.voiceURI);
+                updateVoiceQualityBadge();
+
+                // Immediately restart current clause with the newly selected voice
+                if (isPlaying && !customMp3Url) {
+                    clearTimeout(pauseTimer);
+                    synth.cancel();
+                    speakCurrentClause();
+                }
+            }
+        }
+
+        function setPlaybackRate(rate) {
+            playbackRate = rate;
+            [0.8, 0.95, 1.0, 1.15].forEach(r => {
+                const btn = document.getElementById(`rate-${r}`);
+                if (btn) {
+                    btn.className = (r === rate)
+                        ? "px-2 py-1 rounded-lg font-bold bg-ink-800 text-white shadow-xs"
+                        : "px-2 py-1 rounded-lg font-bold text-stone-600 hover:bg-white";
+                }
+            });
+            customMp3Audio.playbackRate = rate;
+            if (isPlaying && !customMp3Url) {
+                clearTimeout(pauseTimer);
+                synth.cancel();
+                speakCurrentClause();
+            }
+        }
+
+        function setVoicePitch(pitch) {
+            voicePitch = pitch;
+            [0.92, 1.0, 1.06].forEach(p => {
+                const btn = document.getElementById(`pitch-${p}`);
+                if (btn) {
+                    btn.className = (p === pitch)
+                        ? "px-2 py-1 rounded-lg font-bold bg-ink-800 text-white shadow-xs"
+                        : "px-2 py-1 rounded-lg font-bold text-stone-600 hover:bg-white";
+                }
+            });
+            if (isPlaying && !customMp3Url) {
+                clearTimeout(pauseTimer);
+                synth.cancel();
+                speakCurrentClause();
+            }
+        }
+
+        function loadEpisodeData(epIdx) {
+            currentEpIdx = epIdx;
+            currentClauses = splitIntoClauses(podcastEpisodes[epIdx].script);
+            currentClauseIdx = 0;
+        }
+
+        function renderPodcastUI() {
+            const ep = podcastEpisodes[currentEpIdx];
+            if (!currentClauses.length) currentClauses = splitIntoClauses(ep.script);
+
+            document.getElementById('player-ep-label').textContent = `Episodio ${ep.id} di ${podcastEpisodes.length}`;
+            document.getElementById('player-ep-title').textContent = ep.title;
+
+            // Render Episode Pills
+            const pillsBox = document.getElementById('episode-pills');
+            pillsBox.innerHTML = '';
+            podcastEpisodes.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                    idx === currentEpIdx
+                        ? 'bg-terracotta-600 text-white shadow-xs'
+                        : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                }`;
+                btn.textContent = item.shortTitle;
+                btn.onclick = () => selectEpisode(idx);
+                pillsBox.appendChild(btn);
+            });
+
+            // Render Clause-by-Clause Interactive Transcript
+            const transcriptBox = document.getElementById('transcript-container');
+            transcriptBox.innerHTML = '';
+            currentClauses.forEach((clause, idx) => {
+                const p = document.createElement('p');
+                p.id = `clause-${idx}`;
+                p.className = `cursor-pointer py-1 px-2 rounded transition ${
+                    idx === currentClauseIdx ? 'active-clause' : 'hover:bg-stone-50'
+                }`;
+                p.textContent = clause;
+                p.onclick = () => {
+                    currentClauseIdx = idx;
+                    renderPodcastUI();
+                    if (!isPlaying) {
+                        startPodcast();
+                    } else if (!customMp3Url) {
+                        clearTimeout(pauseTimer);
+                        synth.cancel();
+                        speakCurrentClause();
+                    }
+                };
+                transcriptBox.appendChild(p);
+            });
+
+            document.getElementById('clause-counter').textContent = `${currentClauseIdx + 1} / ${currentClauses.length}`;
+        }
+
+        function selectEpisode(idx) {
+            const wasPlaying = isPlaying;
+            stopAllAudio();
+            loadEpisodeData(idx);
+            renderPodcastUI();
+            if (wasPlaying) startPodcast();
+        }
+
+        function toggleAudioPlayback() {
+            if (isPlaying) pausePodcast();
+            else startPodcast();
+        }
+
+        function startPodcast() {
+            const ep = podcastEpisodes[currentEpIdx];
+            isPlaying = true;
+            document.getElementById('main-play-btn').textContent = '⏸';
+            const eq = document.getElementById('equalizer');
+            eq.classList.remove('hidden');
+            eq.classList.add('flex');
+
+            syncMediaSession(ep.title);
+            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+
+            // Keep OS audio focus alive in background
+            bgAudio.play().catch(() => {});
+
+            if (customMp3Url) {
+                customMp3Audio.playbackRate = playbackRate;
+                customMp3Audio.play().catch(() => {});
+            } else {
+                speakCurrentClause();
+            }
+        }
+
+        function speakCurrentClause() {
+            if (!isPlaying || customMp3Url) return;
+
+            if (currentClauseIdx >= currentClauses.length) {
+                if (currentEpIdx < podcastEpisodes.length - 1) {
+                    loadEpisodeData(currentEpIdx + 1);
+                    renderPodcastUI();
+                    syncMediaSession(podcastEpisodes[currentEpIdx].title);
+                    speakCurrentClause();
+                } else {
+                    stopAllAudio();
+                }
+                return;
+            }
+
+            renderPodcastUI();
+            const activeEl = document.getElementById(`clause-${currentClauseIdx}`);
+            if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            const textToSpeak = currentClauses[currentClauseIdx];
+            const utter = new SpeechSynthesisUtterance(textToSpeak);
+            utter.lang = 'it-IT';
+            utter.rate = playbackRate;
+            utter.pitch = voicePitch;
+            if (activeVoice) utter.voice = activeVoice;
+
+            // Natural prosody pause: 180ms after semicolons/colons, 280ms after periods/questions/exclamations
+            const endsWithMidClause = /[;:]$/.test(textToSpeak);
+            const breathPauseMs = endsWithMidClause ? 180 : 280;
+
+            utter.onend = () => {
+                if (!isPlaying) return;
+                currentClauseIdx++;
+                pauseTimer = setTimeout(() => {
+                    if (isPlaying) speakCurrentClause();
+                }, breathPauseMs);
+            };
+
+            utter.onerror = () => {
+                if (!isPlaying) return;
+                currentClauseIdx++;
+                pauseTimer = setTimeout(() => {
+                    if (isPlaying) speakCurrentClause();
+                }, 200);
+            };
+
+            synth.speak(utter);
+        }
+
+        function pausePodcast() {
+            isPlaying = false;
+            clearTimeout(pauseTimer);
+            document.getElementById('main-play-btn').textContent = '▶';
+            document.getElementById('equalizer').classList.add('hidden');
+            document.getElementById('equalizer').classList.remove('flex');
+
+            if (synth) synth.cancel();
+            bgAudio.pause();
+            if (customMp3Url) customMp3Audio.pause();
+            if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+        }
+
+        function stopAllAudio() {
+            pausePodcast();
+            currentClauseIdx = 0;
+            if (customMp3Url) customMp3Audio.currentTime = 0;
+            renderPodcastUI();
+        }
+
+        function prevEpisode() {
+            selectEpisode((currentEpIdx - 1 + podcastEpisodes.length) % podcastEpisodes.length);
+        }
+
+        function nextEpisode() {
+            selectEpisode((currentEpIdx + 1) % podcastEpisodes.length);
+        }
+
+        function handleLocalMp3Upload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (customMp3Url) URL.revokeObjectURL(customMp3Url);
+            customMp3Url = URL.createObjectURL(file);
+            customMp3Audio.src = customMp3Url;
+            document.getElementById('custom-mp3-name').textContent = `🎵 ${file.name}`;
+            document.getElementById('custom-mp3-banner').classList.remove('hidden');
+            stopAllAudio();
+            startPodcast();
+        }
+
+        function clearLocalMp3() {
+            stopAllAudio();
+            if (customMp3Url) URL.revokeObjectURL(customMp3Url);
+            customMp3Url = null;
+            customMp3Audio.removeAttribute('src');
+            document.getElementById('custom-mp3-banner').classList.add('hidden');
+        }
+
+        /* ==========================================================================
+           5. ALL 3 GRAMMAR EXERCISES DATA (50 TOTAL ITEMS FROM STUDY GUIDE)
+           ========================================================================== */
+        const quiz1Questions = [
+            { id: 1, prompt: "Mia nonna conservava sempre <mark class='bg-orange-200 px-1 rounded font-bold'>le lettere di mio nonno</mark> in una scatola di latta.", tag: "Pronome Diretto", agree: false, options: ["Mia nonna le conservava sempre in una scatola di latta.", "Mia nonna gli conservava sempre in una scatola di latta.", "Mia nonna la conservava sempre in una scatola di latta.", "Mia nonna li conservava sempre in una scatola di latta."], correct: 0, exp: "'le lettere di mio nonno' è femminile plurale (complemento oggetto) → pronome diretto 'le'." },
+            { id: 2, prompt: "Il lattaio portava <mark class='bg-orange-200 px-1 rounded font-bold'>il latte fresco</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a mia madre</mark> ogni mattina alle sette.", tag: "Pronome Combinato", agree: false, options: ["Il lattaio gliela portava ogni mattina alle sette.", "Il lattaio glielo portava ogni mattina alle sette.", "Il lattaio le lo portava ogni mattina alle sette.", "Il lattaio ce lo portava ogni mattina alle sette."], correct: 1, exp: "'a mia madre' (le → glie-) + 'il latte fresco' (lo, maschile singolare) = 'glielo'." },
+            { id: 3, prompt: "Quando eravamo piccoli, mio padre raccontava spesso <mark class='bg-orange-200 px-1 rounded font-bold'>le storie della sua infanzia</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a me e a mio fratello</mark>.", tag: "Pronome Combinato", agree: false, options: ["Quando eravamo piccoli, mio padre ci le raccontava spesso.", "Quando eravamo piccoli, mio padre ve le raccontava spesso.", "Quando eravamo piccoli, mio padre ce le raccontava spesso.", "Quando eravamo piccoli, mio padre gliele raccontava spesso."], correct: 2, exp: "'a me e a mio fratello' (ci → ce) + 'le storie' (le) = 'ce le'." },
+            { id: 4, prompt: "Hai già restituito <mark class='bg-orange-200 px-1 rounded font-bold'>il libro sugli anni Cinquanta</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a Marco</mark>?", tag: "Pronome Combinato", agree: true, options: ["Gliel'hai (Glielo hai) già restituito?", "Gliela hai già restituita?", "Gli il hai già restituito?", "Te l'hai già restituito?"], correct: 0, exp: "'a Marco' (gli → glie-) + 'il libro' (lo) = 'gliel'hai' (o 'glielo hai'). Participio maschile singolare 'restituito'." },
+            { id: 5, prompt: "Non ho ancora mandato <mark class='bg-orange-200 px-1 rounded font-bold'>le foto della festa di quartiere</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a Giulia</mark>.", tag: "Pronome Combinato", agree: true, options: ["Non gliele ho ancora mandato.", "Non le le ho ancora mandate.", "Non gliele ho ancora mandate.", "Non glieli ho ancora mandati."], correct: 2, exp: "'a Giulia' (le → glie-) + 'le foto' (le, f.p.) = 'gliele'. Accordo obbligatorio del participio → 'mandate'." },
+            { id: 6, prompt: "Se hai bisogno di musica per la festa, posso prestare <mark class='bg-orange-200 px-1 rounded font-bold'>i miei dischi in vinile</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a te</mark>.", tag: "Pronome Combinato", agree: false, options: ["Se hai bisogno di musica per la festa, ti li posso prestare.", "Se hai bisogno di musica per la festa, posso prestarteli (te li posso prestare).", "Se hai bisogno di musica per la festa, glieli posso prestare.", "Se hai bisogno di musica per la festa, me li posso prestare."], correct: 1, exp: "'a te' (ti → te) + 'i miei dischi' (li) = 'te li' oppure unito all'infinito 'prestarteli'." },
+            { id: 7, prompt: "La signora Rosa preparava sempre <mark class='bg-orange-200 px-1 rounded font-bold'>la torta di mele</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>ai suoi nipoti</mark> la domenica.", tag: "Pronome Combinato", agree: false, options: ["La signora Rosa gliela preparava sempre la domenica.", "La signora Rosa glieli preparava sempre la domenica.", "La signora Rosa gli la preparava sempre la domenica.", "La signora Rosa ce la preparava sempre la domenica."], correct: 0, exp: "'ai suoi nipoti' (gli → glie-) + 'la torta di mele' (la, f.s.) = 'gliela'." },
+            { id: 8, prompt: "Hai telefonato <mark class='bg-sky-200 px-1 rounded font-bold'>alla zia Anna</mark> per invitarla a pranzo?", tag: "Pronome Indiretto", agree: false, options: ["L'hai telefonata per invitarla a pranzo?", "Le hai telefonato per invitarla a pranzo?", "Gli hai telefonato per invitarla a pranzo?", "La hai telefonato per invitarla a pranzo?"], correct: 1, exp: "'telefonare a qualcuno' regge il pronome indiretto ('le' per a lei). Nessun accordo del participio → 'telefonato'." },
+            { id: 9, prompt: "Ragazzi, chi porta <mark class='bg-orange-200 px-1 rounded font-bold'>il caffè</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a noi</mark>?", tag: "Pronome Combinato", agree: false, options: ["Ragazzi, chi ci lo porta?", "Ragazzi, chi ce lo porta?", "Ragazzi, chi ve lo porta?", "Ragazzi, chi glielo porta?"], correct: 1, exp: "'a noi' (ci → ce) + 'il caffè' (lo) = 'ce lo'." },
+            { id: 10, prompt: "Non abbiamo ancora spiegato <mark class='bg-orange-200 px-1 rounded font-bold'>il funzionamento del nuovo televisore</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>ai nostri nonni</mark>.", tag: "Pronome Combinato", agree: true, options: ["Non glielo abbiamo ancora spiegato.", "Non glieli abbiamo ancora spiegati.", "Non ce lo abbiamo ancora spiegato.", "Non gli lo abbiamo ancora spiegato."], correct: 0, exp: "'ai nostri nonni' (gli → glie-) + 'il funzionamento' (lo, m.s.) = 'glielo'." },
+            { id: 11, prompt: "Quando compravamo il pane dal fornaio, lui incartava <mark class='bg-orange-200 px-1 rounded font-bold'>il pane</mark> con grande cura.", tag: "Pronome Diretto", agree: false, options: ["Quando compravamo il pane dal fornaio, lui lo incartava con grande cura.", "Quando compravamo il pane dal fornaio, lui gli incartava con grande cura.", "Quando compravamo il pane dal fornaio, lui le incartava con grande cura.", "Quando compravamo il pane dal fornaio, lui ne incartava con grande cura."], correct: 0, exp: "'il pane' è maschile singolare (oggetto diretto) → 'lo'." },
+            { id: 12, prompt: "Puoi dare <mark class='bg-orange-200 px-1 rounded font-bold'>questo vecchio giornale</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a me</mark>, per favore?", tag: "Pronome Combinato", agree: false, options: ["Mi lo puoi dare, per favore?", "Puoi darmelo (Me lo puoi dare), per favore?", "Te lo puoi dare, per favore?", "Puoi darglielo, per favore?"], correct: 1, exp: "'a me' (mi → me) + 'questo vecchio giornale' (lo) = 'me lo' o enclitico 'darmelo'." },
+            { id: 13, prompt: "Ho incontrato le tue cugine in piazza e ho salutato <mark class='bg-orange-200 px-1 rounded font-bold'>le tue cugine</mark> con affetto.", tag: "Pronome Diretto", agree: true, options: ["Le ho incontrate in piazza e le ho salutato con affetto.", "Le ho incontrate in piazza e le ho salutate con affetto.", "Gli ho incontrate in piazza e gli ho salutate con affetto.", "L'ho incontrate in piazza e l'ho salutate con affetto."], correct: 1, exp: "'le tue cugine' (f.p.) → pronome diretto 'le'. Il participio concorda → 'incontrate' e 'salutate'." },
+            { id: 14, prompt: "Se non capisci questa parola antica, spiego <mark class='bg-orange-200 px-1 rounded font-bold'>il significato</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a te</mark> subito.", tag: "Pronome Combinato", agree: false, options: ["Se non capisci questa parola antica, ti lo spiego subito.", "Se non capisci questa parola antica, te lo spiego subito.", "Se non capisci questa parola antica, me lo spiego subito.", "Se non capisci questa parola antica, glielo spiego subito."], correct: 1, exp: "'a te' (ti → te) + 'il significato' (lo) = 'te lo'." },
+            { id: 15, prompt: "Mia madre ha comprato i biglietti per il cinema e ha regalato <mark class='bg-orange-200 px-1 rounded font-bold'>i biglietti</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a me</mark>.", tag: "Pronome Combinato", agree: true, options: ["Mia madre li ha comprati e me li ha regalati.", "Mia madre li ha comprati e mi li ha regalato.", "Mia madre le ha comprate e me le ha regalate.", "Mia madre li ha comprati e glieli ha regalati."], correct: 0, exp: "'a me' (mi → me) + 'i biglietti' (li, m.p.) = 'me li'. Accordo del participio → 'comprati' e 'regalati'." },
+            { id: 16, prompt: "Il postino ha consegnato <mark class='bg-orange-200 px-1 rounded font-bold'>una lettera raccomandata</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a Luca</mark> ieri pomeriggio.", tag: "Pronome Combinato", agree: true, options: ["Il postino gliel'ha consegnato ieri pomeriggio.", "Il postino gliel'ha (gliela ha) consegnata ieri pomeriggio.", "Il postino gli l'ha consegnata ieri pomeriggio.", "Il postino glielo ha consegnato ieri pomeriggio."], correct: 1, exp: "'a Luca' (gli → glie-) + 'una lettera' (la, f.s.) = 'gliel'ha'. Participio concordato al femminile → 'consegnata'." },
+            { id: 17, prompt: "Voi avete già raccontato <mark class='bg-orange-200 px-1 rounded font-bold'>la verità</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>ai vostri genitori</mark>?", tag: "Pronome Combinato", agree: true, options: ["Voi gliel'avete già raccontato?", "Voi gliel'avete (gliela avete) già raccontata?", "Voi ve l'avete già raccontata?", "Voi gli l'avete già raccontata?"], correct: 1, exp: "'ai vostri genitori' (gli → glie-) + 'la verità' (la, f.s.) = 'gliel'avete'. Participio concordato → 'raccontata'." },
+            { id: 18, prompt: "Ho chiesto un consiglio al direttore, ma non ha ancora dato <mark class='bg-orange-200 px-1 rounded font-bold'>il consiglio</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>a me</mark>.", tag: "Pronome Combinato", agree: true, options: ["Ho chiesto un consiglio al direttore, ma non me l'ha (me lo ha) ancora dato.", "Ho chiesto un consiglio al direttore, ma non mi l'ha ancora dato.", "Ho chiesto un consiglio al direttore, ma non me l'ha ancora data.", "Ho chiesto un consiglio al direttore, ma non gliel'ha ancora dato."], correct: 0, exp: "'a me' (mi → me) + 'il consiglio' (lo, m.s.) = 'me l'ha'. Participio maschile singolare → 'dato'." },
+            { id: 19, prompt: "I bambini ascoltavano <mark class='bg-orange-200 px-1 rounded font-bold'>i racconti del nonno</mark> in silenzio.", tag: "Pronome Diretto", agree: false, options: ["I bambini le ascoltavano in silenzio.", "I bambini li ascoltavano in silenzio.", "I bambini gli ascoltavano in silenzio.", "I bambini lo ascoltavano in silenzio."], correct: 1, exp: "'i racconti del nonno' è maschile plurale (complemento oggetto) → pronome diretto 'li'." },
+            { id: 20, prompt: "Ragazzi, quando finite i compiti, dovete mostrare <mark class='bg-orange-200 px-1 rounded font-bold'>i compiti</mark> <mark class='bg-sky-200 px-1 rounded font-bold'>alla maestra</mark>.", tag: "Pronome Combinato", agree: false, options: ["Ragazzi, quando finite i compiti, le li dovete mostrare.", "Ragazzi, quando finite i compiti, dovete mostrarglieli (glieli dovete mostrare).", "Ragazzi, quando finite i compiti, dovete mostrargliele.", "Ragazzi, quando finite i compiti, ce li dovete mostrare."], correct: 1, exp: "'alla maestra' (le → glie-) + 'i compiti' (li, m.p.) = 'glieli' (es. 'dovete mostrarglieli')." }
+        ];
+
+        const quiz2Questions = [
+            { id: 1, topic: "Periodo Ipotetico 3° Tipo", prompt: "Se negli anni Cinquanta ci _____ i social network, la vita di quartiere sarebbe stata molto diversa.", options: ["A) fossero stati", "B) erano", "C) siano stati", "D) sarebbero stati"], correct: 0, exp: "Periodo ipotetico dell'irrealtà nel passato: Se + Congiuntivo Trapassato ('fossero stati')." },
+            { id: 2, topic: "Congiunzione Concessiva", prompt: "_____ la tecnologia abbia semplificato molte attività quotidiane, molte persone lamentano una maggiore solitudine.", options: ["A) Siccome", "B) Sebbene", "C) Dato che", "D) Perciò"], correct: 1, exp: "'Sebbene' introduce una proposizione concessiva e richiede obbligatoriamente il congiuntivo ('abbia')." },
+            { id: 3, topic: "Pronome Combinato + Accordo", prompt: "Avevo promesso a mia sorella di prestarle la macchina fotografica d'epoca, ma alla fine non _____ ho ancora _____.", options: ["A) glielo / data", "B) gliela / dato", "C) gliela / data", "D) le la / data"], correct: 2, exp: "'a lei' (le → glie-) + 'la macchina' (la) = 'gliela'. Participio femminile singolare → 'data'." },
+            { id: 4, topic: "Trapassato Prossimo", prompt: "Quando arrivammo al bar del paese nel 1958, la trasmissione televisiva _____ già _____ da dieci minuti.", options: ["A) fu / iniziata", "B) aveva / iniziato", "C) sarebbe / iniziata", "D) era / iniziata"], correct: 3, exp: "Anteriorità rispetto a un momento passato ('arrivammo') con ausiliare essere ('iniziare' intransitivo) → 'era iniziata'." },
+            { id: 5, topic: "Congiuntivo Presente", prompt: "Non credo che i giovani d'oggi _____ davvero consapevoli dei sacrifici fatti dai loro nonni.", options: ["A) sono", "B) fossero", "C) siano", "D) saranno"], correct: 2, exp: "I verbi di opinione alla forma negativa ('non credo che') reggono il congiuntivo presente ('siano')." },
+            { id: 6, topic: "Pronome Relativo", prompt: "Il cortile _____ giocavamo da bambini oggi è stato trasformato in un parcheggio privato.", options: ["A) cui", "B) che", "C) nel quale", "D) il quale"], correct: 2, exp: "Complemento di stato in luogo ('giocavamo nel cortile') → 'nel quale' (o 'in cui')." },
+            { id: 7, topic: "Congiunzione Finale", prompt: "Molte famiglie facevano enormi rinunce _____ i figli potessero studiare all'università.", options: ["A) affinché", "B) per", "C) in modo da", "D) a causa di"], correct: 0, exp: "Con soggetti diversi ('famiglie' vs 'figli'), la finale si introduce con 'affinché' + congiuntivo ('potessero')." },
+            { id: 8, topic: "Futuro Anteriore Epistemico", prompt: "Non vedo ancora Luigi: probabilmente _____ il treno delle otto e arriverà con il prossimo.", options: ["A) perdeva", "B) avesse perso", "C) perderebbe", "D) avrà perso"], correct: 3, exp: "Il futuro anteriore esprime una supposizione o ipotesi riferita al passato ('avrà perso')." },
+            { id: 9, topic: "Periodo Ipotetico 3° Tipo", prompt: "Se non _____ il boom economico, l'Italia sarebbe rimasta un Paese prevalentemente agricolo molto più a lungo.", options: ["A) ci sarebbe stato", "B) c'era stato", "C) ci fosse stato", "D) ci sia stato"], correct: 2, exp: "Protasi del periodo ipotetico dell'irrealtà: 'Se non ci fosse stato' (congiuntivo trapassato)." },
+            { id: 10, topic: "Proposizione Consecutiva", prompt: "I ritmi di lavoro erano così frenetici _____ non riusciva quasi mai a cenare con la propria famiglia.", options: ["A) che", "B) affinché", "C) benché", "D) poiché"], correct: 0, exp: "Struttura consecutiva: 'così + aggettivo + che'." },
+            { id: 11, topic: "Infinito Passato", prompt: "Dopo _____ tutte le lettere d'amore dei suoi genitori, Lucia decise di raccoglierle in un libro.", options: ["A) avere letti", "B) leggere", "C) avendo letto", "D) aver letto"], correct: 3, exp: "La preposizione 'dopo' richiede sempre l'infinito passato ('dopo aver letto')." },
+            { id: 12, topic: "Congiuntivo Trapassato", prompt: "Pensavo che voi _____ già _____ la mostra fotografica sull'Italia del dopoguerra.", options: ["A) abbiate / visitato", "B) aveste / visitato", "C) avevate / visitato", "D) avreste / visitato"], correct: 1, exp: "Verbo reggente al passato ('pensavo') + azione anteriore → Congiuntivo trapassato ('aveste visitato')." },
+            { id: 13, topic: "Pronome Partitivo Combinato", prompt: "Se avete ancora molti pomodori dell'orto, _____ potete dare un paio di chili?", options: ["A) ce li", "B) ce ne", "C) ci ne", "D) gliene"], correct: 1, exp: "'a noi' (ci → ce) + pronome partitivo 'ne' (quantità: 'un paio di chili') = 'ce ne'." },
+            { id: 14, topic: "Forma Passiva con Venire", prompt: "Negli anni Cinquanta, il pane _____ ancora ogni mattina nei forni a legna del quartiere.", options: ["A) è / stato cotto", "B) fu / cotto", "C) sarebbe / cotto", "D) veniva / cotto"], correct: 3, exp: "L'ausiliare 'venire' all'imperfetto esprime un'azione passiva abituale nel passato ('veniva cotto')." },
+            { id: 15, topic: "Futuro nel Passato", prompt: "Mio nonno diceva sempre che un giorno _____ una casa con un grande giardino per tutta la famiglia.", options: ["A) avrebbe comprato", "B) comprasse", "C) comprerebbe", "D) aveva comprato"], correct: 0, exp: "In italiano il futuro nel passato si esprime obbligatoriamente con il Condizionale Composto ('avrebbe comprato')." },
+            { id: 16, topic: "Locuzione Prepositiva", prompt: "Oggi molti preferiscono mandare un rapido messaggio vocale _____ fare una lunga telefonata.", options: ["A) nonostante", "B) invece di", "C) purché", "D) siccome"], correct: 1, exp: "'invece di' + infinito esprime sostituzione o alternativa tra due azioni." },
+            { id: 17, topic: "Congiuntivo Presente", prompt: "È fondamentale che le nuove generazioni _____ il valore della memoria storica.", options: ["A) comprendono", "B) comprendessero", "C) comprenderanno", "D) comprendano"], correct: 3, exp: "Forma impersonale ('È fondamentale che') → Congiuntivo presente ('comprendano')." },
+            { id: 18, topic: "Pronome Relativo Indiretto", prompt: "La solidarietà tra vicini è un valore _____ oggi sentiamo spesso la mancanza.", options: ["A) di cui", "B) a cui", "C) in cui", "D) con cui"], correct: 0, exp: "Reggenza preposizionale: 'sentire la mancanza DI un valore' → 'di cui'." },
+            { id: 19, topic: "Congiunzione Condizionale", prompt: "Accetterò volentieri di trasferirmi in una grande città, _____ ci sia un buon equilibrio tra lavoro e vita privata.", options: ["A) benché", "B) a meno che", "C) purché", "D) senza che"], correct: 2, exp: "'purché' significa 'a condizione che' e regge sempre il congiuntivo ('ci sia')." },
+            { id: 20, topic: "Gerundio Passato", prompt: "_____ tutta la vita in una piccola bottega artigiana, il signor Antonio faticava ad abituarsi alle regole della grande distribuzione.", options: ["A) Lavorando", "B) Avendo lavorato", "C) Essendo lavorato", "D) Lavorato"], correct: 1, exp: "Gerundio passato ('Avendo lavorato') per esprimere una causa precedente nel tempo." }
+        ];
+
+        const quiz3Questions = [
+            { id: 1, english: "In the 1950s, my grandmother didn't have a fridge, so she bought fresh food every morning and cooked it right away.", focus: "Pronome diretto 'lo' + Imperfetto", italian: "Negli anni Cinquanta mia nonna non aveva il frigorifero, quindi comprava cibo fresco ogni mattina e lo cucinava subito.", note: "'cibo fresco' (m.s.) viene ripreso dal pronome diretto 'lo' ('lo cucinava')." },
+            { id: 2, english: "If you haven't seen that old black-and-white film yet, I can lend it to you tonight.", focus: "Pronome combinato 'te lo' / 'prestartelo'", italian: "Se non hai ancora visto quel vecchio film in bianco e nero, posso prestartelo (te lo posso prestare) stasera.", note: "'a te' (ti → te) + 'quel film' (lo) = 'te lo' oppure unito all'infinito ('prestartelo')." },
+            { id: 3, english: "My grandfather wrote many letters to my grandmother during the war, and she kept them all her life.", focus: "Pronome diretto 'le' + Accordo 'conservate'", italian: "Mio nonno scrisse (ha scritto) molte lettere a mia nonna durante la guerra, e lei le ha conservate (conservò) per tutta la vita.", note: "'molte lettere' (f.p.) → pronome diretto 'le' con accordo obbligatorio del participio ('conservate')." },
+            { id: 4, english: "When the neighbor needed a ladder, we always lent it to him without hesitation.", focus: "Pronome combinato 'gliela'", italian: "Quando il vicino aveva bisogno di una scala, gliela prestavamo sempre senza esitazione.", note: "'a lui' (gli → glie-) + 'una scala' (la, f.s.) = 'gliela'." },
+            { id: 5, english: "Today we send dozens of messages to our friends every day, yet we rarely meet them in person.", focus: "Pronome diretto 'li' + Connettivo 'eppure'", italian: "Oggi mandiamo decine di messaggi ai nostri amici ogni giorno, eppure li incontriamo raramente di persona.", note: "'i nostri amici' (m.p.) → pronome diretto 'li'." },
+            { id: 6, english: "Did you tell your parents that we are moving to a smaller town? Yes, I told them yesterday.", focus: "Pronome combinato 'gliel'ho' / 'glielo ho'", italian: "Hai detto ai tuoi genitori che ci trasferiamo in una città più piccola? Sì, gliel'ho (glielo ho) detto ieri.", note: "'ai tuoi genitori' (gli → glie-) + 'che ci trasferiamo' (lo neutro) = 'gliel'ho'." },
+            { id: 7, english: "These vintage postcards are rare: my uncle gave them to me before leaving for America.", focus: "Pronome combinato 'me le' + Accordo 'regalate'", italian: "Queste cartoline d'epoca sono rare: mio zio me le ha regalate (regalò) prima di partire per l'America.", note: "'a me' (mi → me) + 'queste cartoline' (le, f.p.) = 'me le'. Participio concordato → 'regalate'." },
+            { id: 8, english: "Why didn't you bring the photos of your trip to Rome? I forgot to bring them to you!", focus: "Pronome combinato enclitico 'portartele'", italian: "Perché non hai portato le foto del tuo viaggio a Roma? Ho dimenticato di portartele (Mi sono dimenticato di portartele)!", note: "'a te' (ti → te) + 'le foto' (le) = 'te le', unito all'infinito → 'portartele'." },
+            { id: 9, english: "Maria asked me for the recipe for homemade pasta, and I will send it to her tomorrow morning.", focus: "Pronome combinato 'gliela' + Futuro", italian: "Maria mi ha chiesto la ricetta della pasta fatta in casa e gliela manderò domani mattina.", note: "'a Maria' (le → glie-) + 'la ricetta' (la) = 'gliela'." },
+            { id: 10, english: "Although life in the past was harder, many elderly people remember it with great nostalgia.", focus: "Concessiva 'Sebbene' + Congiuntivo + 'la'", italian: "Sebbene (Anche se) la vita nel passato fosse (era) più dura, molti anziani la ricordano con grande nostalgia.", note: "'Sebbene' richiede il congiuntivo imperfetto ('fosse'). 'la vita' è ripresa dal pronome diretto 'la'." }
+        ];
+
+        /* ==========================================================================
+           6. LOCALSTORAGE PERSISTENCE & NAVIGATION
+           ========================================================================== */
+        const STATE_KEY = 'italiano_b2_pwa_progress_v2';
+        let appState = {
+            q1Idx: 0,
+            q1Ans: new Array(20).fill(null),
+            q2Idx: 0,
+            q2Ans: new Array(20).fill(null),
+            q3Idx: 0,
+            q3Marks: new Array(10).fill(null)
+        };
+
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STATE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.q1Ans)) appState = parsed;
+                }
+            } catch (e) {}
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STATE_KEY, JSON.stringify(appState)); } catch (e) {}
+            updateStatsUI();
+        }
+
+        function resetProgress() {
+            appState = {
+                q1Idx: 0,
+                q1Ans: new Array(20).fill(null),
+                q2Idx: 0,
+                q2Ans: new Array(20).fill(null),
+                q3Idx: 0,
+                q3Marks: new Array(10).fill(null)
+            };
+            saveState();
+            renderQ1();
+            renderQ2();
+            renderQ3();
+        }
+
+        function switchView(viewName) {
+            ['podcast', 'quiz1', 'quiz2', 'quiz3', 'stats'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+                const nav = document.getElementById(`nav-${v}`);
+                nav.className = "flex-1 flex flex-col items-center py-1 text-stone-400";
+            });
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            document.getElementById(`nav-${viewName}`).className = "flex-1 flex flex-col items-center py-1 text-terracotta-600 font-extrabold";
+            if (viewName === 'stats') updateStatsUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ==========================================================================
+           7. RENDERERS FOR QUIZ 1, QUIZ 2, QUIZ 3 & STATS
+           ========================================================================== */
+        function renderQ1() {
+            const idx = appState.q1Idx;
+            const item = quiz1Questions[idx];
+            const userAns = appState.q1Ans[idx];
+
+            document.getElementById('q1-counter').textContent = `${idx + 1} / ${quiz1Questions.length}`;
+            document.getElementById('q1-bar').style.width = `${((idx + 1) / quiz1Questions.length) * 100}%`;
+            document.getElementById('q1-tag').textContent = item.tag;
+            document.getElementById('q1-agree-tag').classList.toggle('hidden', !item.agree);
+            document.getElementById('q1-prompt').innerHTML = `${item.id}. ${item.prompt}`;
+
+            const optsDiv = document.getElementById('q1-options');
+            optsDiv.innerHTML = '';
+            item.options.forEach((optText, oIdx) => {
+                const btn = document.createElement('button');
+                let style = "bg-cream hover:bg-stone-100 border-stone-200 text-ink-900";
+                let badge = `<span class="w-6 h-6 rounded-full border border-stone-300 flex items-center justify-center text-[11px] font-bold shrink-0 mr-2.5">${String.fromCharCode(65 + oIdx)}</span>`;
+
+                if (userAns !== null) {
+                    if (oIdx === item.correct) {
+                        style = "bg-olive-50 border-olive-600 text-olive-700 font-bold";
+                        badge = `<span class="w-6 h-6 rounded-full bg-olive-600 text-white flex items-center justify-center text-xs font-bold shrink-0 mr-2.5">✓</span>`;
+                    } else if (oIdx === userAns) {
+                        style = "bg-rose-50 border-rose-400 text-rose-900 font-bold";
+                        badge = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-bold shrink-0 mr-2.5">✕</span>`;
+                    } else {
+                        style = "bg-stone-50 border-stone-200 opacity-50 text-stone-400";
+                    }
+                }
+
+                btn.className = `w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm transition flex items-center ${style}`;
+                btn.innerHTML = `${badge}<span>${optText}</span>`;
+                btn.disabled = (userAns !== null);
+                btn.onclick = () => {
+                    appState.q1Ans[idx] = oIdx;
+                    saveState();
+                    renderQ1();
+                };
+                optsDiv.appendChild(btn);
+            });
+
+            const fb = document.getElementById('q1-feedback');
+            if (userAns !== null) {
+                const ok = userAns === item.correct;
+                fb.classList.remove('hidden');
+                fb.className = `p-3.5 rounded-xl border text-xs sm:text-sm space-y-1 ${
+                    ok ? 'bg-olive-50 border-olive-600/30 text-olive-700' : 'bg-rose-50 border-rose-200 text-rose-900'
+                }`;
+                fb.innerHTML = `<div class="font-extrabold">${ok ? '✅ Risposta Esatta!' : '❌ Attenzione alla regola'}</div><div>${item.exp}</div>`;
+            } else {
+                fb.classList.add('hidden');
+            }
+
+            document.getElementById('q1-prev').disabled = (idx === 0);
+            document.getElementById('q1-next').textContent = (idx === quiz1Questions.length - 1) ? "Vai al Quiz 2 🎯" : "Successiva →";
+        }
+
+        function navQ1(dir) {
+            if (dir === 1 && appState.q1Idx === quiz1Questions.length - 1) {
+                switchView('quiz2');
+                return;
+            }
+            appState.q1Idx = Math.max(0, Math.min(quiz1Questions.length - 1, appState.q1Idx + dir));
+            saveState();
+            renderQ1();
+        }
+
+        function renderQ2() {
+            const idx = appState.q2Idx;
+            const item = quiz2Questions[idx];
+            const userAns = appState.q2Ans[idx];
+
+            document.getElementById('q2-counter').textContent = `${idx + 1} / ${quiz2Questions.length}`;
+            document.getElementById('q2-bar').style.width = `${((idx + 1) / quiz2Questions.length) * 100}%`;
+            document.getElementById('q2-topic').textContent = item.topic;
+            document.getElementById('q2-prompt').textContent = `${item.id}. ${item.prompt}`;
+
+            const optsDiv = document.getElementById('q2-options');
+            optsDiv.innerHTML = '';
+            item.options.forEach((optText, oIdx) => {
+                const btn = document.createElement('button');
+                let style = "bg-cream hover:bg-stone-100 border-stone-200 text-ink-900";
+                if (userAns !== null) {
+                    if (oIdx === item.correct) style = "bg-olive-50 border-olive-600 text-olive-700 font-bold";
+                    else if (oIdx === userAns) style = "bg-rose-50 border-rose-400 text-rose-900 font-bold";
+                    else style = "bg-stone-50 border-stone-200 opacity-50 text-stone-400";
+                }
+                btn.className = `w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-medium transition ${style}`;
+                btn.textContent = optText;
+                btn.disabled = (userAns !== null);
+                btn.onclick = () => {
+                    appState.q2Ans[idx] = oIdx;
+                    saveState();
+                    renderQ2();
+                };
+                optsDiv.appendChild(btn);
+            });
+
+            const fb = document.getElementById('q2-feedback');
+            if (userAns !== null) {
+                const ok = userAns === item.correct;
+                fb.classList.remove('hidden');
+                fb.className = `p-3.5 rounded-xl border text-xs sm:text-sm space-y-1 ${
+                    ok ? 'bg-olive-50 border-olive-600/30 text-olive-700' : 'bg-rose-50 border-rose-200 text-rose-900'
+                }`;
+                fb.innerHTML = `<div class="font-extrabold">${ok ? '✅ Corretto!' : '❌ Non corretto'}</div><div>${item.exp}</div>`;
+            } else {
+                fb.classList.add('hidden');
+            }
+
+            document.getElementById('q2-prev').disabled = (idx === 0);
+            document.getElementById('q2-next').textContent = (idx === quiz2Questions.length - 1) ? "Vai alle Traduzioni 🌐" : "Successiva →";
+        }
+
+        function navQ2(dir) {
+            if (dir === 1 && appState.q2Idx === quiz2Questions.length - 1) {
+                switchView('quiz3');
+                return;
+            }
+            appState.q2Idx = Math.max(0, Math.min(quiz2Questions.length - 1, appState.q2Idx + dir));
+            saveState();
+            renderQ2();
+        }
+
+        function renderQ3() {
+            const idx = appState.q3Idx;
+            const item = quiz3Questions[idx];
+            const mark = appState.q3Marks[idx];
+
+            document.getElementById('q3-counter').textContent = `${idx + 1} / ${quiz3Questions.length}`;
+            document.getElementById('q3-bar').style.width = `${((idx + 1) / quiz3Questions.length) * 100}%`;
+            document.getElementById('q3-english').textContent = `${item.id}. "${item.english}"`;
+            document.getElementById('q3-focus').textContent = item.focus;
+            document.getElementById('q3-user-input').value = '';
+            document.getElementById('q3-italian').textContent = item.italian;
+            document.getElementById('q3-note').innerHTML = `<strong>Spiegazione:</strong> ${item.note}`;
+
+            const solBox = document.getElementById('q3-solution-box');
+            if (mark !== null) solBox.classList.remove('hidden');
+            else solBox.classList.add('hidden');
+
+            document.getElementById('q3-prev').disabled = (idx === 0);
+            document.getElementById('q3-next').textContent = (idx === quiz3Questions.length - 1) ? "Vedi Risultati 📊" : "Successiva →";
+        }
+
+        function revealQ3() {
+            document.getElementById('q3-solution-box').classList.remove('hidden');
+        }
+
+        function markQ3(isCorrect) {
+            appState.q3Marks[appState.q3Idx] = isCorrect;
+            saveState();
+            if (appState.q3Idx < quiz3Questions.length - 1) navQ3(1);
+            else switchView('stats');
+        }
+
+        function navQ3(dir) {
+            if (dir === 1 && appState.q3Idx === quiz3Questions.length - 1) {
+                switchView('stats');
+                return;
+            }
+            appState.q3Idx = Math.max(0, Math.min(quiz3Questions.length - 1, appState.q3Idx + dir));
+            saveState();
+            renderQ3();
+        }
+
+        function updateStatsUI() {
+            const s1 = appState.q1Ans.filter((a, i) => a === quiz1Questions[i].correct).length;
+            const s2 = appState.q2Ans.filter((a, i) => a === quiz2Questions[i].correct).length;
+            const s3 = appState.q3Marks.filter(m => m === true).length;
+
+            document.getElementById('stat-q1').textContent = `${s1}/20`;
+            document.getElementById('stat-q2').textContent = `${s2}/20`;
+            document.getElementById('stat-q3').textContent = `${s3}/10`;
+
+            const total = s1 + s2 + s3;
+            const pct = Math.round((total / 50) * 100);
+            document.getElementById('stat-total-pct').textContent = `${pct}% (${total}/50)`;
+            document.getElementById('stat-total-bar').style.width = `${pct}%`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+            loadEpisodeData(0);
+            renderPodcastUI();
+            renderQ1();
+            renderQ2();
+            renderQ3();
+            updateStatsUI();
+        });
+    </script>
+</body>
+</html>
